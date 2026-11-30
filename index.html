@@ -2,890 +2,1013 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>穴場・高収入ニッチ職種ガチャ</title>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <meta name="description" content="普通の転職サイトで検索されない、実は高収入・好待遇なニッチ職種だけが出るガチャ！" />
+
+  <!-- OGP & Twitter Card -->
+  <meta property="og:title" content="穴場・高収入ニッチ職種ガチャ" />
+  <meta property="og:description" content="普通の転職サイトで検索されない、実は高収入・好待遇なニッチ職種だけが出るガチャ！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://job-gacha-nu.vercel.app" />
+  <meta property="og:image" content="https://job-gacha-nu.vercel.app/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="穴場・高収入ニッチ職種ガチャ" />
+  <meta name="twitter:description" content="普通の転職サイトで検索されない、実は高収入・好待遇なニッチ職種だけが出るガチャ！" />
+  <meta name="twitter:image" content="https://job-gacha-nu.vercel.app/ogp.png" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS via CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+
   <style>
-    body {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes cardReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: radial-gradient(circle at 50% 12%, #241b54 0%, #090d24 52%, #03050f 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .animate-reveal {
-      animation: cardReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* 背面サンバースト後光 */
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(251, 191, 36, 0.08) 0deg 9deg,
+        transparent 9deg 18deg
+      );
+      animation: rotateRays 50s linear infinite;
     }
 
-    @keyframes slotPulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.015);
-      }
+    @keyframes rotateRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
-    .animate-slot {
-      animation: slotPulse 0.14s ease-in-out infinite;
+    /* 浮遊ゴールド粒子 */
+    .gold-particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+      animation: riseParticle linear infinite;
+    }
+
+    @keyframes riseParticle {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* アーケードガチャ筐体フレーム */
+    .arcade-cabinet {
+      background: linear-gradient(165deg, #251947 0%, #0d1330 52%, #291226 100%);
+      border: 2.5px solid #fbbf24;
+      box-shadow:
+        0 0 0 4px #7f1d1d,
+        0 0 0 6px rgba(251, 191, 36, 0.45),
+        0 24px 55px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(245, 158, 11, 0.28);
+    }
+
+    /* マーキー電飾ドット */
+    .marquee-bulb {
+      animation: bulbPulse 0.95s infinite alternate;
+    }
+    .marquee-bulb:nth-child(even) {
+      animation-delay: 0.47s;
+    }
+    @keyframes bulbPulse {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px #fde047; }
+    }
+
+    /* カプセルショーケースと回転アニメーション */
+    .capsule-orb {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fde047 22%, #f59e0b 62%, #92400e 100%);
+      box-shadow:
+        0 0 24px rgba(251, 191, 36, 0.65),
+        inset 0 -6px 12px rgba(120, 53, 15, 0.75);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .capsule-orb.orb-ssr {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fef08a 24%, #f59e0b 62%, #b45309 100%);
+      box-shadow: 0 0 32px rgba(253, 224, 71, 0.9);
+    }
+
+    .capsule-orb.orb-sr {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e9d5ff 24%, #9333ea 62%, #4c1d95 100%);
+      box-shadow: 0 0 30px rgba(192, 132, 252, 0.85);
+    }
+
+    .capsule-orb.orb-r {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #a7f3d0 24%, #10b981 62%, #064e3b 100%);
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.8);
+    }
+
+    .drum-spinning .capsule-orb {
+      animation: capsuleSpin 0.14s linear infinite;
+    }
+
+    @keyframes capsuleSpin {
+      0% { transform: rotate(0deg) scale(1.06); }
+      50% { transform: rotate(180deg) scale(0.94); }
+      100% { transform: rotate(360deg) scale(1.06); }
+    }
+
+    .drum-spinning {
+      animation: cabinetShake 0.075s ease-in-out infinite;
+      border-color: #fef08a !important;
+      box-shadow:
+        0 0 32px rgba(250, 204, 21, 0.7) inset,
+        0 0 28px rgba(239, 68, 68, 0.55);
+    }
+
+    @keyframes cabinetShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, -1px); }
+      75% { transform: translate(2px, 1px); }
+    }
+
+    /* 3Dゴールドガチャ起動ボタン */
+    .btn-gacha-gold {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+      color: #1c0f02;
+      box-shadow:
+        0 5px 0 #78350f,
+        0 14px 28px rgba(245, 158, 11, 0.45),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-gacha-gold:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #78350f, 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-gacha-gold:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* パルス発光LINE公式CTAボタン */
+    .btn-line-cta {
+      background: linear-gradient(180deg, #08e063 0%, #06C755 58%, #04a847 100%);
+      box-shadow: 0 4px 0 #027330, 0 0 24px rgba(6, 199, 85, 0.6);
+      animation: linePulse 1.9s ease-in-out infinite;
+      touch-action: manipulation;
+    }
+
+    .btn-line-cta:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #027330;
+    }
+
+    @keyframes linePulse {
+      0%, 100% { box-shadow: 0 4px 0 #027330, 0 0 18px rgba(6, 199, 85, 0.5); }
+      50% { box-shadow: 0 4px 0 #027330, 0 0 36px rgba(6, 199, 85, 0.95); }
+    }
+
+    /* レアリティ演出（SSR / SR / R） */
+    .ssr-shimmer-bar {
+      background: linear-gradient(110deg, #f59e0b 0%, #fde047 28%, #ffffff 50%, #fde047 72%, #f59e0b 100%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.8s linear infinite;
+    }
+
+    @keyframes shimmerSweep {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    .result-ssr {
+      border: 2.5px solid #fde047;
+      box-shadow: 0 0 38px rgba(250, 204, 21, 0.52);
+    }
+
+    .result-sr {
+      border: 2.5px solid #c084fc;
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.48);
+    }
+
+    .result-r {
+      border: 2.5px solid #34d399;
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.4);
+    }
+
+    /* 画面フラッシュ＆ポップイン */
+    @keyframes flashScreen {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    .screen-flash-run {
+      animation: flashScreen 0.45s ease-out forwards;
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .card-pop {
+      animation: cardPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* DOM紙吹雪パーティクル */
+    .confetti-bit {
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      width: 10px;
+      height: 6px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiShoot 0.95s cubic-bezier(0.14, 0.86, 0.34, 1) forwards;
+    }
+
+    @keyframes confettiShoot {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.55); opacity: 0; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
-
-  <!-- メインコンテナ（モバイルファースト中央配置） -->
-  <main class="flex-1 w-full max-w-md mx-auto px-4 py-6 sm:py-10 flex flex-col justify-between gap-6">
-
-    <div class="space-y-5">
-      <!-- コンパクトヘッダー -->
-      <header class="text-center space-y-1.5 pt-1">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs text-[11px] font-bold text-slate-600 tracking-wide">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-          <span>全25職種収録・登録不要</span>
-        </div>
-        <h1 class="text-2xl sm:text-[26px] font-black tracking-tight text-slate-900">
-          穴場・高収入ニッチ職種ガチャ
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-600 font-medium">
-          知名度は低いけれど実は稼げる隠れ優良職種を1タップ発掘
-        </p>
-      </header>
-
-      <!-- 初期スタート画面カード -->
-      <section
-        id="start-screen"
-        class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 text-center space-y-6"
-      >
-        <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md">
-          <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
-          </svg>
-        </div>
-
-        <div class="space-y-2">
-          <h2 class="text-lg font-extrabold text-slate-900">
-            まだ知らない「天職の穴場」を引く
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            インフラ保守・特殊車両・装置エンジニアなど、求職者の検索から漏れやすい高待遇ポジションをランダム選出します。
-          </p>
-        </div>
-
-        <button
-          type="button"
-          id="start-gacha-btn"
-          class="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-base sm:text-lg shadow-md transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span aria-hidden="true">🎰</span>
-          <span>ガチャを回す（1タップ）</span>
-        </button>
-      </section>
-
-      <!-- 抽選中スロット演出カード（400ms間表示） -->
-      <section
-        id="shuffling-screen"
-        class="hidden bg-white rounded-3xl border-2 border-slate-900 shadow-md p-7 sm:p-9 text-center space-y-4 animate-slot"
-        aria-live="polite"
-      >
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-          <span>求人データベース抽選中...</span>
-        </div>
-
-        <div class="py-4 px-3 rounded-2xl bg-slate-950 text-white space-y-1.5 shadow-inner">
-          <div id="shuffle-rarity" class="text-xs font-extrabold text-amber-400 tracking-wider">
-            SSR・超穴場
-          </div>
-          <div id="shuffle-title" class="text-lg sm:text-xl font-black truncate px-2">
-            半導体製造装置のフィールドエンジニア
-          </div>
-          <div id="shuffle-salary" class="text-xs font-bold text-slate-400">
-            想定年収 550万〜850万円
-          </div>
-        </div>
-      </section>
-
-      <!-- 結果表示カード -->
-      <article
-        id="result-card"
-        class="hidden bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden animate-reveal"
-        aria-live="polite"
-      >
-        <!-- レアリティ別トップアクセントバー -->
-        <div id="result-top-bar" class="h-2 w-full bg-gradient-to-r from-amber-500 to-orange-500"></div>
-
-        <div class="p-5 sm:p-6 space-y-5">
-          <!-- レアリティバッジ & No -->
-          <div class="flex items-center justify-between gap-2">
-            <span
-              id="result-rarity-badge"
-              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-wide bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-2xs"
-            >
-              SSR・超穴場
-            </span>
-            <span id="result-index-label" class="text-xs font-bold text-slate-400 tabular-nums">
-              No.01 / 25
-            </span>
-          </div>
-
-          <!-- 職種タイトル & 想定年収ハイライト -->
-          <div class="space-y-3">
-            <h2 id="result-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-              職種タイトル
-            </h2>
-
-            <div class="flex items-baseline justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <span class="text-xs font-bold text-slate-500">想定年収目安</span>
-              <span id="result-salary" class="text-lg sm:text-xl font-black text-emerald-700 tracking-tight">
-                550万〜850万円
-              </span>
-            </div>
-
-            <!-- 3つの特徴タグ -->
-            <div id="result-tags" class="flex flex-wrap gap-1.5">
-              <!-- JSで動的にピルバッジを生成 -->
-            </div>
-          </div>
-
-          <!-- 解説ボックス2種 -->
-          <div class="space-y-3">
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70 space-y-1.5">
-              <div class="flex items-center gap-1.5 text-xs font-extrabold text-amber-900">
-                <span aria-hidden="true">💡</span>
-                <span>なぜ穴場・高収入？</span>
-              </div>
-              <p id="result-reason" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-                解説テキスト
-              </p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
-                <span aria-hidden="true">🎯</span>
-                <span>向いている人</span>
-              </div>
-              <p id="result-fit" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-                向いている人のテキスト
-              </p>
-            </div>
-          </div>
-
-          <!-- アクションボタン群 -->
-          <div class="space-y-2.5 pt-1">
-            <!-- プライマリCTA: Indeed新着順リンク -->
-            <a
-              id="indeed-cta-link"
-              href="https://jp.indeed.com/jobs?q=&sort=date"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full py-3.5 px-4 rounded-2xl bg-[#2557a7] hover:bg-[#164081] active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition-all duration-150 flex items-center justify-center gap-2 text-center"
-            >
-              <span>Indeedで最新求人を見る（新着順）</span>
-              <svg class="w-4 h-4 shrink-0 opacity-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
-            </a>
-
-            <!-- セカンダリCTA: Xでシェア -->
-            <a
-              id="x-share-link"
-              href="https://twitter.com/intent/tweet"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full py-3 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition-all duration-150 flex items-center justify-center gap-2 text-center"
-            >
-              <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              <span>結果をXでシェア</span>
-            </a>
-
-            <!-- 再抽選ボタン -->
-            <button
-              type="button"
-              id="reroll-gacha-btn"
-              class="w-full py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.99] text-slate-900 font-extrabold text-sm transition-all duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span aria-hidden="true">🔄</span>
-              <span>もう1回ガチャを回す</span>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <!-- セッション内の抽選履歴リスト -->
-      <section
-        id="history-section"
-        class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 space-y-3"
-      >
-        <div class="flex items-center justify-between px-0.5">
-          <h3 class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
-            <span>今回のガチャ履歴（タップで再表示）</span>
-          </h3>
-          <span id="history-count" class="text-[11px] font-bold text-slate-400 tabular-nums">0件</span>
-        </div>
-        <div id="history-list" class="flex flex-col gap-1.5 max-h-52 overflow-y-auto pr-0.5">
-          <!-- JSで履歴ボタンを挿入 -->
-        </div>
-      </section>
-    </div>
-
-    <!-- フッター & データ配列確認モーダルトリガー -->
-    <footer class="text-center space-y-2 pt-2 pb-4">
-      <button
-        type="button"
-        id="open-data-modal-btn"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
-      >
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-        </svg>
-        <span>データ編集用配列を見る</span>
-      </button>
-      <p class="text-[11px] text-slate-400">
-        ※想定年収は経験・地域・夜勤有無等により変動します
-      </p>
-    </footer>
-
-  </main>
-
-  <!-- データ編集用配列モーダル -->
-  <div
-    id="data-modal"
-    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="bg-white w-full max-w-lg rounded-3xl border border-slate-200 shadow-xl overflow-hidden flex flex-col max-h-[85vh] animate-reveal">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-        <div>
-          <h2 id="modal-title" class="text-sm sm:text-base font-black text-slate-900">
-            データ編集用 JS 配列（全25職種）
-          </h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">
-            この配列を書き換えるだけで職種や検索キーワードを自由にカスタマイズできます
-          </p>
-        </div>
-        <button
-          type="button"
-          id="close-data-modal-btn"
-          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm transition-colors cursor-pointer"
-          aria-label="モーダルを閉じる"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="p-4 flex-1 overflow-hidden flex flex-col">
-        <textarea
-          id="raw-array-textarea"
-          readonly
-          class="w-full flex-1 min-h-[280px] p-3.5 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed resize-none focus:outline-none"
-        ></textarea>
-      </div>
-
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
-        <button
-          type="button"
-          id="close-modal-secondary-btn"
-          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
-        >
-          閉じる
-        </button>
-        <button
-          type="button"
-          id="copy-array-btn"
-          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>配列コードをコピー</span>
-        </button>
-      </div>
-    </div>
+<body class="relative flex flex-col">
+  <!-- 背景サンバースト＆浮遊ゴールド粒子（タッチ透過） -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="sunburst-rays absolute top-1/3 left-1/2 w-[175vmax] h-[175vmax]"></div>
+    <div id="particle-container" class="absolute inset-0"></div>
   </div>
 
-  <!-- トースト通知コンテナ -->
-  <div
-    id="toast-container"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-xs px-4"
-    aria-live="status"
-  ></div>
+  <!-- フラッシュ＆紙吹雪レイヤー（タッチ透過） -->
+  <div id="flash-overlay" class="hidden fixed inset-0 pointer-events-none z-30"></div>
+  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-40"></div>
+
+  <main class="relative z-10 flex-1 w-full max-w-md mx-auto px-4 py-6 space-y-5">
+    <!-- ヘッダー＆発見カウンター -->
+    <header class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/85 border border-amber-400/60 text-amber-300 text-[11px] font-black tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span>HIDDEN HIGH-INCOME GACHA</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-b from-white via-amber-100 to-amber-400 bg-clip-text text-transparent">
+        穴場・高収入ニッチ職種ガチャ
+      </h1>
+
+      <p class="text-xs sm:text-sm text-slate-300 font-bold">
+        検索されない「高待遇・人手不足ポジション」を1タップ発掘！
+      </p>
+
+      <!-- 総回転数＆SSR/SR/R発見カウンター -->
+      <div class="grid grid-cols-4 gap-1.5 p-2 rounded-2xl bg-slate-950/90 border border-amber-500/35 text-center">
+        <div class="py-1.5 rounded-xl bg-slate-900">
+          <div class="text-[10px] text-slate-400 font-bold">総回転数</div>
+          <div id="count-total" class="text-sm font-black text-white">0回</div>
+        </div>
+        <div class="py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/35">
+          <div class="text-[10px] text-amber-300 font-black">SSR発見</div>
+          <div id="count-ssr" class="text-sm font-black text-amber-400">0/6</div>
+        </div>
+        <div class="py-1.5 rounded-xl bg-purple-500/10 border border-purple-400/35">
+          <div class="text-[10px] text-purple-300 font-black">SR発見</div>
+          <div id="count-sr" class="text-sm font-black text-purple-300">0/11</div>
+        </div>
+        <div class="py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/35">
+          <div class="text-[10px] text-emerald-300 font-black">R発見</div>
+          <div id="count-r" class="text-sm font-black text-emerald-300">0/10</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- アーケードガチャ筐体 -->
+    <section class="arcade-cabinet rounded-3xl p-5 space-y-4 text-center">
+      <!-- マーキーランプバー -->
+      <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-950 via-red-900 to-red-950 border border-amber-400/55">
+        <div class="flex gap-1.5">
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+        </div>
+        <span class="text-[11px] font-black tracking-widest text-amber-200">SSR / SR / R 収録</span>
+        <div class="flex gap-1.5">
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+          <span class="marquee-bulb w-2 h-2 rounded-full bg-amber-300"></span>
+        </div>
+      </div>
+
+      <!-- カプセル＆スロットウィンドウ -->
+      <div id="machine-window" class="rounded-2xl bg-slate-950/95 border-2 border-amber-400/75 p-4 min-h-[148px] flex flex-col items-center justify-center space-y-2.5 transition-all">
+        <!-- 発光カプセルオーブ -->
+        <div class="flex items-center gap-2.5">
+          <div id="capsule-orb" class="capsule-orb w-9 h-9 rounded-full flex items-center justify-center border border-white/60">
+            <span class="w-4 h-1.5 rounded-full bg-white/75 -rotate-25"></span>
+          </div>
+          <span id="window-rank" class="px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-black tracking-wider">
+            READY
+          </span>
+        </div>
+
+        <div id="window-title" class="text-base sm:text-lg font-black text-white leading-snug px-1">
+          ボタンを押して運命の職種を抽選！
+        </div>
+
+        <div id="window-income" class="text-xs font-bold text-emerald-400">
+          全27種の穴場・高収入職種から選出
+        </div>
+      </div>
+
+      <!-- メイン起動ボタン -->
+      <button type="button" id="draw-btn" class="btn-gacha-gold w-full py-4 px-6 rounded-2xl font-black text-lg sm:text-xl tracking-wide cursor-pointer">
+        ガチャを回す！
+      </button>
+    </section>
+
+    <!-- 排出結果カード -->
+    <article id="result-card" class="hidden rounded-3xl bg-slate-900/95 overflow-hidden card-pop" aria-live="polite">
+      <div id="result-top-bar" class="h-2.5 w-full ssr-shimmer-bar"></div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="result-rank-badge" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-black tracking-wider">
+            SSR
+          </span>
+          <span id="result-tag-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">
+            専門技術
+          </span>
+        </div>
+
+        <div class="space-y-2.5">
+          <h2 id="result-title" class="text-xl sm:text-2xl font-black text-white leading-snug">
+            職種名
+          </h2>
+
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-400/45 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-300">想定年収</span>
+            <span id="result-income" class="text-base sm:text-lg font-black text-emerald-400">
+              年収650万〜1,000万円
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-left">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+            <div class="text-xs font-black text-amber-300">穴場の理由</div>
+            <p id="result-reason" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+            <div class="text-xs font-black text-sky-300">向いている人</div>
+            <p id="result-fit" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- LINE公式アカウント誘導ボタン（target="_blank" なしの直接遷移リンク） -->
+        <a
+          id="line-btn"
+          href="https://lin.ee/PCvZ50X"
+          rel="noopener noreferrer"
+          class="btn-line-cta w-full py-4 px-4 rounded-2xl text-white font-black text-sm sm:text-base flex items-center justify-center gap-2.5 text-center no-underline"
+        >
+          <svg class="w-6 h-6 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+          </svg>
+          <span>LINE公式アカウントで非公開求人・詳細を受け取る（無料）</span>
+        </a>
+
+        <!-- Xシェア＆結果画像保存 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a
+            id="x-share-btn"
+            href="https://twitter.com/intent/tweet"
+            rel="noopener noreferrer"
+            class="py-3 px-3 rounded-2xl bg-black hover:bg-zinc-900 border border-slate-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 no-underline"
+          >
+            <span>Xで結果をポストする</span>
+          </a>
+
+          <button
+            type="button"
+            id="save-img-btn"
+            class="py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>結果画像を保存（X添付用）</span>
+          </button>
+        </div>
+
+        <button type="button" id="redraw-btn" class="btn-gacha-gold w-full py-3.5 px-6 rounded-2xl font-black text-base cursor-pointer">
+          もう1回ガチャを回す！
+        </button>
+      </div>
+    </article>
+
+    <!-- 排出履歴（タップで再表示） -->
+    <section id="history-section" class="hidden rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
+      <div class="flex items-center justify-between text-xs font-black text-slate-300">
+        <span>排出履歴（タップで詳細＆LINE案内を再表示）</span>
+        <span id="history-total" class="text-slate-400">0件</span>
+      </div>
+      <div id="history-list" class="flex flex-col gap-1.5 max-h-52 overflow-y-auto"></div>
+    </section>
+  </main>
+
+  <!-- トースト通知 -->
+  <div id="toast-msg" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-amber-400/60 text-amber-200 text-xs font-bold shadow-2xl whitespace-nowrap"></div>
 
   <script>
-    /**
-     * 穴場・高収入ニッチ職種マスター配列（全25職種）
-     * title: 職種名
-     * salary: 想定年収目安
-     * rarity: レア度ラベル
-     * tags: 3つの特徴タグ
-     * reason: なぜ穴場・高収入なのかの解説（2〜3文）
-     * fit: 向いている人の特徴
-     * searchQuery: Indeed新着順検索に最適化されたキーワード
-     */
-    const NICHE_JOBS = [
+    const LINE_OFFICIAL_URL = "https://lin.ee/PCvZ50X";
+    const APP_PUBLIC_URL = "https://job-gacha-nu.vercel.app";
+
+    // 全27職種データ（SSR:6 / SR:11 / R:10）
+    const JOBS = [
       {
-        title: "半導体製造装置のフィールドエンジニア",
-        salary: "550万〜850万円",
-        rarity: "SSR・超穴場",
-        tags: ["未経験採用あり", "大手メーカー系", "手当充実"],
-        reason: "半導体工場（クリーンルーム）内で精密装置の立ち上げや定期保守を行う専門職です。一般の求職者が職種名を知らず検索しない一方、世界的な半導体投資により人材争奪戦が続いており高い給与水準が維持されています。",
-        fit: "機械いじりやプラモデルが好きな人、マニュアルに沿って正確に作業するのが得意な人。",
-        searchQuery: "半導体製造装置 フィールドエンジニア"
+        rank: "SSR",
+        tag: "半導体・精密",
+        title: "半導体製造装置フィールドエンジニア",
+        income: "年収650万〜1,000万円",
+        reason: "国策レベルの工場建設ラッシュに対し専門技術者が圧倒的に不足しており、手厚い手当と高い給与水準が設定されています。",
+        fit: "機械いじりや精密機器の構造が好きな人、手順通り正確に作業できる人。"
       },
       {
-        title: "特殊車両・大型重機の回送ドライバー",
-        salary: "500万〜750万円",
-        rarity: "SSR・超穴場",
-        tags: ["一人作業中心", "資格取得支援", "人間関係ラク"],
-        reason: "工事現場で使うクレーンやブルドーザーなどの大型重機を専用トレーラーで運ぶ仕事です。一般的な宅配ドライバーと異なり荷物の手積み手降ろしがなく、運転中は完全に一人の空間で高収入を得られます。",
-        fit: "運転が好きで一人の時間を大切にしたい人、大型・牽引免許を会社負担で取りたい人。",
-        searchQuery: "重機 回送ドライバー"
+        rank: "SSR",
+        tag: "再生エネルギー",
+        title: "洋上・風力発電メンテナンス技師",
+        income: "年収650万〜950万円",
+        reason: "脱炭素投資で急拡大する一方、国内の有資格者が極めて少なく外資系エネルギー企業を中心に破格の待遇で募集されています。",
+        fit: "海やダイナミックな現場が好きな人、最先端インフラで希少価値を高めたい人。"
       },
       {
-        title: "データセンター24時間監視オペレーター",
-        salary: "420万〜620万円",
-        rarity: "SR・未経験可",
-        tags: ["未経験OK", "シフト制・連休多", "冷暖房完備"],
-        reason: "クラウドや金融システムを支える巨大データセンターで、サーバーの稼働監視や入退館管理を行う職種です。トラブルが起きなければ定時巡回とモニター監視が中心で、夜勤手当を含めると未経験からでも安定した収入になります。",
-        fit: "夜型生活が苦にならない人、平日に連休を取って空いている日に出かけたい人。",
-        searchQuery: "データセンター 監視 オペレーター"
+        rank: "SSR",
+        tag: "海洋・特殊作業",
+        title: "潜水士・港湾土木作業員",
+        income: "年収600万〜900万円",
+        reason: "水圧管理のため1日の潜水時間が法律で制限され拘束時間が短い一方、特殊潜水手当が高くライバルが少ない職種です。",
+        fit: "水泳や海が好きな人、デスクワークより専門スキルで効率よく稼ぎたい人。"
       },
       {
-        title: "鉄道インフラ夜間メンテナンス技術者",
-        salary: "500万〜780万円",
-        rarity: "SSR・超穴場",
-        tags: ["実働短め", "インフラ安定", "未経験歓迎"],
-        reason: "終電から始発までの限られた時間（実働3〜4時間程度）に線路や架線の点検・交換を行う仕事です。深夜時間帯のため割増手当が手厚く、JR・私鉄グループや大手協力会社が多く福利厚生が非常に強固です。",
-        fit: "短い集中時間で効率よく稼ぎたい人、日中の時間を自由に使いたい人。",
-        searchQuery: "鉄道 軌道 保線 メンテナンス"
+        rank: "SSR",
+        tag: "国家資格・発電",
+        title: "ボイラー・タービン主任技術者",
+        income: "年収650万〜950万円",
+        reason: "大規模工場や発電施設で法律上選任が必須の国家資格職であり、有資格者不足のため定年後まで続く売り手市場です。",
+        fit: "エネルギー設備の仕組みに興味がある人、一生食いっぱぐれない資格を持ちたい人。"
       },
       {
-        title: "風力・太陽光発電所の保守点検（O&M）",
-        salary: "480万〜720万円",
-        rarity: "SR・成長分野",
-        tags: ["再生エネ需要", "資格手当あり", "転勤少なめ"],
-        reason: "各地のメガソーラーや風力発電設備の巡回点検・部品交換を行うメンテナンス職です。再エネ設備の急増に対して点検できる技術者が圧倒的に不足しており、電気工事士などの資格を取ると年収が一気に跳ね上がります。",
-        fit: "自然の中や地方でのびのび働きたい人、手に職をつけて長く安定したい人。",
-        searchQuery: "風力発電 太陽光 保守点検"
+        rank: "SSR",
+        tag: "海事・資産形成",
+        title: "船舶機関士・内航船員",
+        income: "年収650万〜950万円",
+        reason: "乗船中の食費・住居費が会社負担のため生活費がほぼかからず、長期休暇もまとまって取れるため資産形成速度が抜群です。",
+        fit: "短期間で一気に貯金を増やしたい人、オンとオフがはっきりした働き方が好きな人。"
       },
       {
-        title: "医療機器フィールドエンジニア",
-        salary: "520万〜800万円",
-        rarity: "SSR・超穴場",
-        tags: ["景気に左右されない", "外資系多数", "文理不問"],
-        reason: "病院のMRI・CT・人工透析装置などの点検や修理を担当する技術職です。医療インフラは不況に一切影響されず、外資系メーカーの求人も多いためベース給与と賞与水準が一般職より頭一つ抜けています。",
-        fit: "社会貢献性の高い仕事をしたい人、丁寧なコミュニケーションができる人。",
-        searchQuery: "医療機器 フィールドエンジニア"
+        rank: "SSR",
+        tag: "FA・制御設計",
+        title: "工場ライン自動化PLC制御エンジニア",
+        income: "年収600万〜920万円",
+        reason: "製造業の省人化投資に不可欠な制御設計職ですが志望者が少なく、経験を積めば管理職や独立でさらに高収入が狙えます。",
+        fit: "パズルや論理的思考が好きな人、自分のプログラムで大型機械を動かしたい人。"
       },
       {
+        rank: "SR",
+        tag: "特殊輸送・運転",
+        title: "重機・特殊車両回送ドライバー",
+        income: "年収600万〜850万円",
+        reason: "工事現場のクレーン等を専用車で運ぶ仕事で、宅配のような手積み手降ろしがなく一人の空間で高収入を得られます。",
+        fit: "運転が好きで人間関係のストレスを減らしたい人、大型・牽引免許を活かしたい人。"
+      },
+      {
+        rank: "SR",
+        tag: "クラウド基盤",
+        title: "データセンター設備管理・監視",
+        income: "年収550万〜800万円",
+        reason: "AI・クラウド需要で新設が相次ぐ施設の電源・空調監視職。冷暖房完備の快適な屋内シフトワークで安定収入が得られます。",
+        fit: "落ち着いた環境でコツコツ働きたい人、平日休みやシフト勤務を活用したい人。"
+      },
+      {
+        rank: "SR",
+        tag: "インフラ検査",
         title: "非破壊検査技術者",
-        salary: "480万〜750万円",
-        rarity: "SSR・超穴場",
-        tags: ["専門資格が武器", "未経験スタート可", "競合少なめ"],
-        reason: "橋梁・トンネル・プラント配管などを壊さずにX線や超音波で内部の亀裂を調べる検査のプロです。インフラ老朽化対策で国策レベルの需要がある一方、仕事内容が知られていないため未経験から育成する企業が多く狙い目です。",
-        fit: "ゲーム感覚で異常を見つけ出すのが好きな人、国家資格を取得して市場価値を高めたい人。",
-        searchQuery: "非破壊検査 技術者"
+        income: "年収550万〜850万円",
+        reason: "橋梁やプラント配管を壊さず超音波やX線で検査するプロ。インフラ老朽化対策で需要が急増していますが職種名が穴場です。",
+        fit: "微細な異常を見つけ出すのが好きな人、未経験から国家資格を取りたい人。"
       },
       {
-        title: "エレベーター・エスカレーター保守点検員",
-        salary: "480万〜740万円",
-        rarity: "R・安定高収入",
-        tags: ["ストックビジネス", "未経験OK", "大手系列多"],
-        reason: "ビルやマンションに設置された昇降機の定期点検・部品交換を行う職種です。法律で定期検査が義務付けられているため仕事がなくなることがなく、メーカー系企業を中心に昇給と賞与が安定しています。",
-        fit: "決まったルートや手順でコツコツ作業するのが好きな人、安定志向の人。",
-        searchQuery: "エレベーター 保守点検"
+        rank: "SR",
+        tag: "スマートビル",
+        title: "ビルディングオートメーション計装エンジニア",
+        income: "年収600万〜900万円",
+        reason: "大型ビルの空調・照明を自動制御する計装システムは参入障壁が高く、大手サブコン・メーカー系中心で高待遇です。",
+        fit: "建物の裏側の仕組みに興味がある人、大手グループで安定したキャリアを築きたい人。"
       },
       {
-        title: "高速道路交通管理隊（黄色いパトロールカー）",
-        salary: "450万〜650万円",
-        rarity: "SR・未経験可",
-        tags: ["未経験OK", "公的インフラ", "明け休み充実"],
-        reason: "高速道路上の落下物回収や故障車・事故現場の安全確保を行うパトロール隊員です。24時間交代制（1勤務＋明け休み＋公休）のシフトが多く、実質的な自由時間が確保しやすいうえ手当が充実しています。",
-        fit: "運転が好きな人、正義感を持って人の役に立つ現場仕事がしたい人。",
-        searchQuery: "高速道路 交通管理隊"
+        rank: "SR",
+        tag: "外資・医療機器",
+        title: "医療機器サービスエンジニア",
+        income: "年収600万〜880万円",
+        reason: "病院のMRIやCTの保守点検を行うため景気に左右されず、外資系医療機器メーカーも多くベース給与が高水準です。",
+        fit: "社会貢献度の高い仕事をしたい人、丁寧なコミュニケーションができる人。"
       },
       {
-        title: "浄水場・下水処理場の運転管理オペレーター",
-        salary: "420万〜600万円",
-        rarity: "R・安定高収入",
-        tags: ["ノルマ一切なし", "未経験OK", "残業少なめ"],
-        reason: "自治体から委託を受けた水処理施設で、水質チェックやポンプ設備の監視を行う仕事です。営業ノルマや対人ストレスがほぼなく、ルーティン業務が中心のため離職率が非常に低い隠れホワイト職種です。",
-        fit: "穏やかな環境でマイペースに働きたい人、プライベートの時間を最優先したい人。",
-        searchQuery: "浄水場 下水処理場 運転管理"
+        rank: "SR",
+        tag: "法定点検・保守",
+        title: "エレベーター保守・点検エンジニア",
+        income: "年収550万〜800万円",
+        reason: "法定義務点検によるストック型ビジネスが収益の柱のため経営が極めて盤石で、未経験からの育成体制も充実しています。",
+        fit: "決まった手順に沿って丁寧に作業できる人、景気に強いインフラ企業で働きたい人。"
       },
       {
-        title: "移動式クレーンオペレーター",
-        salary: "500万〜800万円",
-        rarity: "SSR・超穴場",
-        tags: ["資格取得支援", "空調効いた運転席", "人手不足"],
-        reason: "建設現場や港湾で資材を吊り上げる大型クレーンの操縦士です。力仕事は一切なくエアコンの効いた運転席でのレバー操作がメインですが、オペレーターの高齢化により若手の単価が大きく上昇しています。",
-        fit: "重機の操作や繊細なコントロールが得意な人、腕一本で高収入を得たい人。",
-        searchQuery: "移動式クレーン オペレーター"
+        rank: "SR",
+        tag: "ロボティクス",
+        title: "産業用ロボットティーチングオペレーター",
+        income: "年収550万〜820万円",
+        reason: "工場や物流倉庫のロボットアームに動作を記憶させる専門職。人手不足解消の自動化ラッシュで市場価値が急上昇中です。",
+        fit: "ロボットやガジェット操作が好きな人、成長分野で手に職をつけたい人。"
       },
       {
-        title: "消防設備点検スタッフ",
-        salary: "420万〜630万円",
-        rarity: "SR・未経験可",
-        tags: ["法律で必須の需要", "未経験歓迎", "独立も視野"],
-        reason: "オフィスビルや商業施設のスプリンクラー・火災報知器が正常に動くか点検する仕事です。消防法で年2回の点検が義務付けられているため景気に左右されず、働きながら消防設備士の資格を取れば給与が着実に上がります。",
-        fit: "色々な建物に入るのが好きな人、無理のないペースで手に職をつけたい人。",
-        searchQuery: "消防設備点検 スタッフ"
+        rank: "SR",
+        tag: "製薬・治験",
+        title: "臨床開発モニター（CRA・未経験枠）",
+        income: "年収600万〜900万円",
+        reason: "新薬開発の治験が適切に進んでいるかモニタリングする専門職。医療系バックグラウンドや学習意欲があれば高年収が狙えます。",
+        fit: "医療・ヘルスケア分野に関心がある人、データの確認やスケジュール管理が得意な人。"
       },
       {
-        title: "ドローン3D測量オペレーター",
-        salary: "480万〜720万円",
-        rarity: "SR・成長分野",
-        tags: ["最新テック", "未経験採用あり", "土木DX需要"],
-        reason: "産業用ドローンを飛ばして建設現場や山林の地形データを3D計測する新しい専門職です。従来の測量より圧倒的に少人数・短時間で終わるため建設業界で引っ張りだこになっており、若手でも高待遇で迎えられます。",
-        fit: "ドローンやガジェット操作が好きな人、新しい技術を身につけたい人。",
-        searchQuery: "ドローン 測量 オペレーター"
+        rank: "SR",
+        tag: "大手化学・素材",
+        title: "化学プラント運転オペレーター（交代制）",
+        income: "年収580万〜850万円",
+        reason: "高収益な大手素材・化学メーカーの計器室監視が中心で、未経験採用でも交代勤務手当と高い賞与で若くして高年収に届きます。",
+        fit: "大手メーカー正社員として安定したい人、数値や計器の変化を冷静にチェックできる人。"
       },
       {
-        title: "プラント溶接技術者（TIG・半自動）",
-        salary: "550万〜900万円",
-        rarity: "SSR・超穴場",
-        tags: ["高単価スキル", "未経験育成枠あり", "海外案件も"],
-        reason: "化学工場や発電所の高圧配管を精密に溶接する職人・技術者です。高い気密性が求められる配管溶接はAIやロボットで代替しにくく、専門資格を持つ熟練者は同世代の平均を大きく上回る収入を得ています。",
-        fit: "黙々と集中して作品を作り上げるのが好きな人、実力主義で稼ぎたい人。",
-        searchQuery: "プラント 配管 溶接"
+        rank: "SR",
+        tag: "5G・通信インフラ",
+        title: "通信鉄塔・基地局クライマーエンジニア",
+        income: "年収580万〜850万円",
+        reason: "5G・通信エリア拡大に伴う基地局アンテナ点検は高所作業手当や出張手当が手厚く、競合が少ないためしっかり稼げます。",
+        fit: "体を動かす仕事が好きな人、高い場所が平気で通信インフラを支えたい人。"
       },
       {
-        title: "港湾潜水士（港のインフラ保守）",
-        salary: "550万〜850万円",
-        rarity: "SSR・超穴場",
-        tags: ["実働時間短め", "潜水手当あり", "ライバル極少"],
-        reason: "防波堤の点検や水中構造物の補修、海洋調査を行うプロのダイバーです。安全管理上1日の潜水時間が厳しく制限されているため拘束時間が短く、特殊作業手当がつくため高い時間単価で働けます。",
-        fit: "海や水泳が好きな人、普通のオフィスワークでは物足りない人。",
-        searchQuery: "潜水士 港湾 土木"
+        rank: "SR",
+        tag: "空港・管制設備",
+        title: "航空保安無線・空港照明保守技師",
+        income: "年収580万〜840万円",
+        reason: "空港の滑走路灯火や航空無線設備の保守を行う公共性の高い専門職で、景気変動を受けにくく福利厚生が非常に手厚い穴場です。",
+        fit: "航空業界を裏側から支えたい人、ミスの許されない精密な点検業務に誇りを持てる人。"
       },
       {
-        title: "ビル設備管理員（ビルメン）",
-        salary: "400万〜580万円",
-        rarity: "R・安定高収入",
-        tags: ["未経験OK", "残業ほぼなし", "資格で昇給"],
-        reason: "大型オフィスビルや商業施設の防災センターに常駐し、電気・空調・給排水設備の点検を行う仕事です。トラブル対応以外は待機や巡回が多く、勤務中に資格勉強をして上位ビルへキャリアアップする王道ルートがあります。",
-        fit: "ストレスの少ない環境で長く働きたい人、資格手当でコツコツ収入を伸ばしたい人。",
-        searchQuery: "ビル設備管理 ビルメン"
+        rank: "R",
+        tag: "鉄道インフラ",
+        title: "鉄道夜間軌道メンテナンス",
+        income: "年収550万〜780万円",
+        reason: "終電から始発までの実働3〜4時間中心の作業ながら深夜手当が手厚く、鉄道グループ関連の安定した福利厚生が魅力です。",
+        fit: "短い集中時間で効率よく稼ぎたい人、日中の時間を趣味や副業に使いたい人。"
       },
       {
-        title: "遊技機（パチンコ・パチスロ）デバッグ・開発",
-        salary: "430万〜680万円",
-        rarity: "SR・未経験可",
-        tags: ["エンタメ業界", "未経験OK", "服装自由多め"],
-        reason: "発売前の遊技機の演出チェックやバグ検証、映像・出玉バランスの調整を行う専門職です。エンタメ開発の中でも資金力のあるメーカーが多く、ゲーム業界より平均給与や賞与水準が高い傾向にあります。",
-        fit: "ゲームや演出の細かい違和感に気づける人、エンタメの裏側に関わりたい人。",
-        searchQuery: "遊技機 デバッグ 開発"
+        rank: "R",
+        tag: "空港特殊車両",
+        title: "航空機地上支援（グランドハンドリング特殊車両）",
+        income: "年収500万〜750万円",
+        reason: "空港で大型旅客機の牽引車や貨物ローダーを操縦する花形職種。航空便増加による人材不足で待遇改善が進んでいます。",
+        fit: "飛行機や空港の雰囲気が好きな人、チームワークでスケジュール通りに動くのが得意な人。"
       },
       {
-        title: "鉄道車両の整備・定期検査技術者",
-        salary: "480万〜720万円",
-        rarity: "R・安定高収入",
-        tags: ["屋内工場作業", "未経験歓迎", "福利厚生抜群"],
-        reason: "車両基地の屋内工場で電車のブレーキ・台車・空調機器などを分解点検する仕事です。屋外の現場仕事と違って天候に左右されず、鉄道会社およびグループ企業のため年間休日や住宅手当などの制度が充実しています。",
-        fit: "電車や大型機械の構造に興味がある人、安定した大企業グループで働きたい人。",
-        searchQuery: "鉄道車両 整備 検査"
+        rank: "R",
+        tag: "放送・音響設備",
+        title: "音響・放送設備システムエンジニア",
+        income: "年収550万〜800万円",
+        reason: "ホール・スタジアム・放送局の音響映像システム設計・保守を行う専門職で、ニッチな技術領域のため長く活躍できます。",
+        fit: "音響機材や映像システムが好きな人、専門分野を深く極めていきたい人。"
       },
       {
-        title: "特別高圧電気設備の保守管理（電気主任技術者）",
-        salary: "550万〜820万円",
-        rarity: "SSR・超穴場",
-        tags: ["一生食いっぱぐれない", "実務経験積める", "定年後も現役"],
-        reason: "大規模工場や商業施設の受変電設備を保安監督する仕事です。法律で選任が義務付けられているため慢性的な人手不足であり、未経験から助手として入り実務経験を積めば圧倒的な売り手市場になります。",
-        fit: "理屈や仕組みを理解するのが好きな人、年齢に関係なく求められる資格を持ちたい人。",
-        searchQuery: "電気主任技術者 選任 保守"
+        rank: "R",
+        tag: "コールドチェーン",
+        title: "冷凍・空調大型プラント保守",
+        income: "年収550万〜820万円",
+        reason: "巨大冷凍倉庫や食品工場の冷却設備は24時間稼働が必須のため需要が途切れず、冷凍機械責任者の資格で昇給も確実です。",
+        fit: "食の物流インフラを支えたい人、資格取得を通じて着実に年収を上げたい人。"
       },
       {
-        title: "化学・製薬プラントの運転監視オペレーター",
-        salary: "520万〜780万円",
-        rarity: "SSR・超穴場",
-        tags: ["大手メーカー正社員", "未経験OK", "賞与水準高め"],
-        reason: "計器室（コントロールルーム）のモニターで温度や圧力を監視し、原料の配合やバルブ操作を行う仕事です。高収益な化学・素材メーカーの工場勤務が多く、交代勤務手当と高いボーナスで若くして高年収に届きます。",
-        fit: "大手メーカーの正社員として安定したい人、計器や数値の変化を冷静に見られる人。",
-        searchQuery: "化学プラント オペレーター 監視"
+        rank: "R",
+        tag: "高速道路管理",
+        title: "道路パトロール・高速道路交通管理隊",
+        income: "年収500万〜720万円",
+        reason: "高速道路の安全巡回や落下物回収を行う公的インフラ職。営業ノルマが一切なく、安定した休日と手当が整っています。",
+        fit: "運転が好きで正義感を持って働きたい人、ノルマのない安定した職場を求める人。"
       },
       {
-        title: "内航船クルー・船舶機関士",
-        salary: "550万〜850万円",
-        rarity: "SSR・超穴場",
-        tags: ["食費・住居費0円", "長期休暇あり", "貯金が爆速"],
-        reason: "日本国内の港と港を結ぶ貨物船やタンカーで運航・エンジン保守を行う仕事です。乗船中の食事や個室はすべて会社負担のため生活費がほぼかからず、まとまった長期休暇（2〜3週間連続など）が取れるのも魅力です。",
-        fit: "短期間で一気に貯金を増やしたい人、メリハリのある働き方をしたい人。",
-        searchQuery: "内航船 機関士 船員"
+        rank: "R",
+        tag: "防災・ビル設備",
+        title: "消防設備士（大型商業施設専属）",
+        income: "年収500万〜750万円",
+        reason: "消防法で年2回の点検が義務付けられているため不況知らずで、実務を積みながら甲種資格を取ることで市場価値が高まります。",
+        fit: "建物の防災設備に興味がある人、無理のないペースで長く働きたい人。"
       },
       {
-        title: "産業用ロボットのティーチング・保全",
-        salary: "500万〜760万円",
-        rarity: "SR・成長分野",
-        tags: ["自動化需要", "未経験育成あり", "将来性◎"],
-        reason: "自動車工場や物流倉庫に導入されたロボットアームに動きを記憶（ティーチング）させたり調整したりする仕事です。人手不足解消のための工場自動化ラッシュにより需要が急拡大しており、技術者の待遇が上がり続けています。",
-        fit: "ロボットやFA機器を動かすのが好きな人、これから伸びる分野に身を置きたい人。",
-        searchQuery: "産業用ロボット ティーチング 保全"
+        rank: "R",
+        tag: "建設DX・ドローン",
+        title: "測量・ドローン3Dスキャン技師",
+        income: "年収520万〜780万円",
+        reason: "産業用ドローンやレーザースキャナで地形・構造物を3Dデータ化するDX職種で、従来の測量より高単価案件が増えています。",
+        fit: "ドローンや最新デジタル機器の操作が好きな人、屋外とデスクワークのバランスを取りたい人。"
       },
       {
-        title: "空港特殊車両（GSE）オペレーター・整備",
-        salary: "430万〜640万円",
-        rarity: "SR・未経験可",
-        tags: ["未経験OK", "非日常の職場", "資格取得支援"],
-        reason: "空港の滑走路エリアで航空機を牽引するトーイングカーや貨物搭載車の運転・整備を行う仕事です。一般人が入れない制限区域で働く特別感があり、空港利用者の回復とともに待遇改善や採用強化が進んでいます。",
-        fit: "飛行機や空港の雰囲気が好きな人、大型の特殊車両を操縦してみたい人。",
-        searchQuery: "空港 特殊車両 GSE ランプ"
+        rank: "R",
+        tag: "上下水道インフラ",
+        title: "浄水場・水処理プラント運転管理",
+        income: "年収500万〜720万円",
+        reason: "自治体委託の上下水道施設で水質やポンプ監視を行う仕事で、対人ストレスや残業が少なく離職率が極めて低い穴場職です。",
+        fit: "穏やかな職場でマイペースに働きたい人、ワークライフバランスを最優先したい人。"
       },
       {
-        title: "ボイラー・タービン主任技術者（発電設備管理）",
-        salary: "500万〜760万円",
-        rarity: "SSR・超穴場",
-        tags: ["競合が少ない", "安定インフラ", "資格手当充実"],
-        reason: "バイオマス発電所や大規模工場のボイラー・蒸気タービン設備の運転管理を行う専門職です。環境配慮型の発電施設が増える一方で有資格者が少なく、未経験からボイラー技士を取得してステップアップできます。",
-        fit: "エネルギー関連のインフラを支えたい人、落ち着いた現場で技術を高めたい人。",
-        searchQuery: "ボイラー タービン 運転管理"
+        rank: "R",
+        tag: "伝統建築・修復",
+        title: "文化財・社寺建築修復技術者",
+        income: "年収520万〜800万円",
+        reason: "伝統木造建築や文化財の保存修理を行う希少な技術職で、後継者不足のため未経験から技術を継承する育成枠が注目されています。",
+        fit: "日本の歴史や建築・モノづくりが好きな人、一生モノの伝統技術を身につけたい人。"
       },
       {
-        title: "通信鉄塔・基地局のインフラエンジニア",
-        salary: "480万〜730万円",
-        rarity: "SR・未経験可",
-        tags: ["5G・通信インフラ", "未経験歓迎", "チーム作業"],
-        reason: "ビルの屋上や山間部にある携帯基地局・通信アンテナの設置や電波測定を行う仕事です。スマホ通信の高速化・エリア拡大に伴い常に改修案件があり、高所作業手当や出張手当を含めてしっかり稼げます。",
-        fit: "体を動かす仕事が好きな人、地図に残る通信インフラづくりに関わりたい人。",
-        searchQuery: "携帯基地局 エンジニア 施工"
+        rank: "R",
+        tag: "港湾・大型クレーン",
+        title: "港湾ガントリークレーンオペレーター",
+        income: "年収540万〜790万円",
+        reason: "コンテナ船から大型貨物を積み下ろす巨大クレーンの操縦職。高度な操作技術が求められるため専門手当が厚く高水準です。",
+        fit: "ゲーム感覚で精密なレバー操作をするのが得意な人、海沿いの職場で働きたい人。"
       }
     ];
 
-    // アプリケーション状態
-    const state = {
-      currentJob: null,
-      recentIndices: [], // 直近5回の重複回避用インデックスキュー
-      sessionHistory: [], // セッション内の閲覧・抽選履歴（重複排除して最新順）
-      isSpinning: false,
-    };
+    const TOTAL_SSR = JOBS.filter((j) => j.rank === "SSR").length;
+    const TOTAL_SR = JOBS.filter((j) => j.rank === "SR").length;
+    const TOTAL_R = JOBS.filter((j) => j.rank === "R").length;
 
-    // DOM参照
-    const el = {
-      startScreen: document.getElementById('start-screen'),
-      shufflingScreen: document.getElementById('shuffling-screen'),
-      resultCard: document.getElementById('result-card'),
-      startGachaBtn: document.getElementById('start-gacha-btn'),
-      rerollGachaBtn: document.getElementById('reroll-gacha-btn'),
-      shuffleRarity: document.getElementById('shuffle-rarity'),
-      shuffleTitle: document.getElementById('shuffle-title'),
-      shuffleSalary: document.getElementById('shuffle-salary'),
-      resultTopBar: document.getElementById('result-top-bar'),
-      resultRarityBadge: document.getElementById('result-rarity-badge'),
-      resultIndexLabel: document.getElementById('result-index-label'),
-      resultTitle: document.getElementById('result-title'),
-      resultSalary: document.getElementById('result-salary'),
-      resultTags: document.getElementById('result-tags'),
-      resultReason: document.getElementById('result-reason'),
-      resultFit: document.getElementById('result-fit'),
-      indeedCtaLink: document.getElementById('indeed-cta-link'),
-      xShareLink: document.getElementById('x-share-link'),
-      historySection: document.getElementById('history-section'),
-      historyCount: document.getElementById('history-count'),
-      historyList: document.getElementById('history-list'),
-      openDataModalBtn: document.getElementById('open-data-modal-btn'),
-      closeDataModalBtn: document.getElementById('close-data-modal-btn'),
-      closeModalSecondaryBtn: document.getElementById('close-modal-secondary-btn'),
-      dataModal: document.getElementById('data-modal'),
-      rawArrayTextarea: document.getElementById('raw-array-textarea'),
-      copyArrayBtn: document.getElementById('copy-array-btn'),
-      toastContainer: document.getElementById('toast-container'),
-    };
+    let isSpinning = false;
+    let totalSpins = 0;
+    const discoveredTitles = new Set();
+    const drawHistory = [];
+    let activeJob = null;
+    let sharedAudioCtx = null;
 
-    /**
-     * 直近5回と被らないランダムなインデックスを選出
-     */
-    function pickNextJobIndex() {
-      const total = NICHE_JOBS.length;
-      const candidates = [];
-      for (let i = 0; i < total; i++) {
-        if (!state.recentIndices.includes(i)) {
-          candidates.push(i);
-        }
+    const machineWindow = document.getElementById("machine-window");
+    const capsuleOrb = document.getElementById("capsule-orb");
+    const windowRank = document.getElementById("window-rank");
+    const windowTitle = document.getElementById("window-title");
+    const windowIncome = document.getElementById("window-income");
+    const drawBtn = document.getElementById("draw-btn");
+    const redrawBtn = document.getElementById("redraw-btn");
+    const resultCard = document.getElementById("result-card");
+
+    // 初期カウンター表示を配列件数に同期
+    document.getElementById("count-ssr").textContent = "0/" + TOTAL_SSR;
+    document.getElementById("count-sr").textContent = "0/" + TOTAL_SR;
+    document.getElementById("count-r").textContent = "0/" + TOTAL_R;
+
+    // 背景浮遊ゴールド粒子を生成
+    (function spawnParticles() {
+      const container = document.getElementById("particle-container");
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("span");
+        dot.className = "gold-particle";
+        const size = 2 + Math.random() * 3.5;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.animationDuration = 8 + Math.random() * 11 + "s";
+        dot.style.animationDelay = -Math.random() * 11 + "s";
+        container.appendChild(dot);
       }
-      const pool = candidates.length > 0 ? candidates : Array.from({ length: total }, (_, i) => i);
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
+    })();
 
-      // 直近5件の履歴キューを更新
-      state.recentIndices.push(chosen);
-      if (state.recentIndices.length > 5) {
-        state.recentIndices.shift();
-      }
-      return chosen;
-    }
-
-    /**
-     * レアリティ文字列に応じたスタイルクラスを返す
-     */
-    function getRarityStyles(rarity) {
-      if (rarity.startsWith('SSR')) {
-        return {
-          topBar: 'h-2 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500',
-          badge: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-wide bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-2xs',
-          pillDot: 'bg-amber-500',
-        };
-      }
-      if (rarity.startsWith('SR')) {
-        return {
-          topBar: 'h-2 w-full bg-gradient-to-r from-indigo-600 to-violet-600',
-          badge: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-wide bg-indigo-600 text-white shadow-2xs',
-          pillDot: 'bg-indigo-600',
-        };
-      }
-      return {
-        topBar: 'h-2 w-full bg-gradient-to-r from-emerald-600 to-teal-600',
-        badge: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-wide bg-emerald-600 text-white shadow-2xs',
-        pillDot: 'bg-emerald-600',
-      };
-    }
-
-    /**
-     * 結果カードに指定インデックスの職種データを描画
-     */
-    function renderResultCard(jobIndex) {
-      const job = NICHE_JOBS[jobIndex];
-      if (!job) return;
-
-      state.currentJob = job;
-      const styles = getRarityStyles(job.rarity);
-
-      // レアリティ装飾・番号
-      el.resultTopBar.className = styles.topBar;
-      el.resultRarityBadge.className = styles.badge;
-      el.resultRarityBadge.textContent = job.rarity;
-      el.resultIndexLabel.textContent = `No.${String(jobIndex + 1).padStart(2, '0')} / ${NICHE_JOBS.length}`;
-
-      // タイトル・年収・解説
-      el.resultTitle.textContent = job.title;
-      el.resultSalary.textContent = job.salary;
-      el.resultReason.textContent = job.reason;
-      el.resultFit.textContent = job.fit;
-
-      // 3つの特徴タグ
-      el.resultTags.innerHTML = '';
-      job.tags.forEach((tag) => {
-        const span = document.createElement('span');
-        span.className = 'inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold';
-        span.textContent = `#${tag}`;
-        el.resultTags.appendChild(span);
-      });
-
-      // Indeed新着順検索URL
-      el.indeedCtaLink.href = `https://jp.indeed.com/jobs?q=${encodeURIComponent(job.searchQuery)}&sort=date`;
-
-      // X（旧Twitter）シェアURL
-      const tweetText = [
-        '【穴場・高収入ニッチ職種ガチャ】',
-        `結果：${job.title}（${job.rarity}）`,
-        `想定年収：${job.salary}`,
-        `#${job.tags[0]} #ニッチ職種ガチャ`,
-      ].join('\n');
-      el.xShareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
-
-      // カード表示切り替え（アニメーション再発火）
-      el.startScreen.classList.add('hidden');
-      el.shufflingScreen.classList.add('hidden');
-      el.resultCard.classList.remove('hidden', 'animate-reveal');
-      void el.resultCard.offsetWidth; // リフロー強制でアニメーションリセット
-      el.resultCard.classList.add('animate-reveal');
-
-      // 履歴リスト更新
-      renderHistoryList(jobIndex);
-    }
-
-    /**
-     * セッション履歴への追加と描画
-     */
-    function addToSessionHistory(jobIndex) {
-      // 既に履歴にあれば一旦削除して先頭へ移動
-      state.sessionHistory = state.sessionHistory.filter((idx) => idx !== jobIndex);
-      state.sessionHistory.unshift(jobIndex);
-    }
-
-    function renderHistoryList(activeIndex) {
-      const count = state.sessionHistory.length;
-      if (count === 0) {
-        el.historySection.classList.add('hidden');
-        return;
-      }
-
-      el.historySection.classList.remove('hidden');
-      el.historyCount.textContent = `${count}職種`;
-      el.historyList.innerHTML = '';
-
-      state.sessionHistory.forEach((idx) => {
-        const job = NICHE_JOBS[idx];
-        const styles = getRarityStyles(job.rarity);
-        const isCurrent = idx === activeIndex;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = isCurrent
-          ? 'w-full text-left px-3 py-2.5 rounded-xl bg-slate-900 text-white flex items-center justify-between gap-2 transition-colors cursor-pointer'
-          : 'w-full text-left px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 flex items-center justify-between gap-2 transition-colors cursor-pointer';
-
-        const left = document.createElement('div');
-        left.className = 'flex items-center gap-2 min-w-0';
-
-        const dot = document.createElement('span');
-        dot.className = `w-2 h-2 rounded-full shrink-0 ${styles.pillDot}`;
-
-        const titleSpan = document.createElement('span');
-        titleSpan.className = 'text-xs font-bold truncate';
-        titleSpan.textContent = job.title;
-
-        left.appendChild(dot);
-        left.appendChild(titleSpan);
-
-        const salarySpan = document.createElement('span');
-        salarySpan.className = isCurrent
-          ? 'text-[11px] font-bold text-amber-300 shrink-0 tabular-nums'
-          : 'text-[11px] font-bold text-slate-500 shrink-0 tabular-nums';
-        salarySpan.textContent = job.salary;
-
-        btn.appendChild(left);
-        btn.appendChild(salarySpan);
-
-        btn.addEventListener('click', () => {
-          renderResultCard(idx);
-          el.resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-
-        el.historyList.appendChild(btn);
-      });
-    }
-
-    /**
-     * 400msのシャッフル演出を実行して結果を表示
-     */
-    function spinGacha() {
-      if (state.isSpinning) return;
-      state.isSpinning = true;
-
-      const targetIndex = pickNextJobIndex();
-
-      // 画面切り替え：スロット演出表示
-      el.startScreen.classList.add('hidden');
-      el.resultCard.classList.add('hidden');
-      el.shufflingScreen.classList.remove('hidden');
-
-      let step = 0;
-      const intervalMs = 45;
-      const totalDurationMs = 400;
-
-      const updatePreviewSlot = () => {
-        const randomPreview = NICHE_JOBS[step % NICHE_JOBS.length];
-        el.shuffleRarity.textContent = randomPreview.rarity;
-        el.shuffleTitle.textContent = randomPreview.title;
-        el.shuffleSalary.textContent = `想定年収 ${randomPreview.salary}`;
-        step += Math.floor(Math.random() * 4) + 1;
-      };
-
-      updatePreviewSlot();
-      const timerId = setInterval(updatePreviewSlot, intervalMs);
-
-      setTimeout(() => {
-        clearInterval(timerId);
-        addToSessionHistory(targetIndex);
-        renderResultCard(targetIndex);
-        state.isSpinning = false;
-      }, totalDurationMs);
-    }
-
-    /**
-     * トースト通知表示
-     */
-    function showToast(message) {
-      const toast = document.createElement('div');
-      toast.className = 'animate-reveal px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg border border-slate-700 text-center';
-      toast.textContent = message;
-      el.toastContainer.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => toast.remove(), 220);
-      }, 2200);
-    }
-
-    /**
-     * クリップボードコピー（iframe環境対応のため document.execCommand 使用）
-     */
-    function copyRawArray() {
+    // iOS Safariでも絶対に例外を投げない安全な効果音
+    function playGachaTone(kind) {
       try {
-        el.rawArrayTextarea.focus();
-        el.rawArrayTextarea.select();
-        el.rawArrayTextarea.setSelectionRange(0, el.rawArrayTextarea.value.length);
-        const ok = document.execCommand('copy');
-        if (ok) {
-          showToast('配列コードをクリップボードにコピーしました');
-        } else {
-          showToast('コピーに失敗しました');
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioContextClass();
         }
-      } catch (_) {
-        showToast('コピーに失敗しました');
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume();
+        }
+        const now = sharedAudioCtx.currentTime;
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+
+        if (kind === "SSR") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.08);
+          osc.frequency.setValueAtTime(1046.5, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (kind === "SR") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (kind === "R") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(587.33, now + 0.09);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(360 + Math.random() * 140, now);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        }
+      } catch (e) {}
+    }
+
+    // 内部重み付け抽選（UI上には確率表記を一切出さない）
+    function pickRandomJob() {
+      const r = Math.random() * 100;
+      const targetRank = r < 8 ? "SSR" : r < 40 ? "SR" : "R";
+      const candidates = JOBS.filter((j) => j.rank === targetRank);
+      if (candidates.length > 1 && activeJob) {
+        const filtered = candidates.filter((j) => j.title !== activeJob.title);
+        return filtered[Math.floor(Math.random() * filtered.length)];
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    // フラッシュ＆紙吹雪演出
+    function playRevealEffects(rank) {
+      const flash = document.getElementById("flash-overlay");
+      if (rank === "SSR") {
+        flash.style.background = "radial-gradient(circle, rgba(254,240,138,0.95), rgba(245,158,11,0.6), transparent)";
+      } else if (rank === "SR") {
+        flash.style.background = "radial-gradient(circle, rgba(216,180,254,0.88), rgba(147,51,234,0.5), transparent)";
+      } else {
+        flash.style.background = "radial-gradient(circle, rgba(110,231,183,0.75), transparent)";
+      }
+      flash.classList.remove("hidden", "screen-flash-run");
+      void flash.offsetWidth;
+      flash.classList.add("screen-flash-run");
+      setTimeout(() => flash.classList.add("hidden"), 470);
+
+      const confettiBox = document.getElementById("confetti-container");
+      const pieceCount = rank === "SSR" ? 50 : rank === "SR" ? 30 : 18;
+      const palette = ["#fde047", "#f59e0b", "#ec4899", "#a855f7", "#34d399", "#38bdf8"];
+
+      for (let i = 0; i < pieceCount; i++) {
+        const bit = document.createElement("span");
+        bit.className = "confetti-bit";
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 95 + Math.random() * 230;
+        bit.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+        bit.style.setProperty("--dy", Math.sin(angle) * distance + 130 + "px");
+        bit.style.setProperty("--rot", (Math.random() - 0.5) * 760 + "deg");
+        bit.style.backgroundColor = palette[i % palette.length];
+        confettiBox.appendChild(bit);
+        setTimeout(() => bit.remove(), 980);
       }
     }
 
-    /**
-     * モーダル開閉制御
-     */
-    function openDataModal() {
-      el.rawArrayTextarea.value = `const NICHE_JOBS = ${JSON.stringify(NICHE_JOBS, null, 2)};`;
-      el.dataModal.classList.remove('hidden');
+    function refreshCounters() {
+      document.getElementById("count-total").textContent = totalSpins + "回";
+      const ssrFound = JOBS.filter((j) => j.rank === "SSR" && discoveredTitles.has(j.title)).length;
+      const srFound = JOBS.filter((j) => j.rank === "SR" && discoveredTitles.has(j.title)).length;
+      const rFound = JOBS.filter((j) => j.rank === "R" && discoveredTitles.has(j.title)).length;
+      document.getElementById("count-ssr").textContent = ssrFound + "/" + TOTAL_SSR;
+      document.getElementById("count-sr").textContent = srFound + "/" + TOTAL_SR;
+      document.getElementById("count-r").textContent = rFound + "/" + TOTAL_R;
     }
 
-    function closeDataModal() {
-      el.dataModal.classList.add('hidden');
+    function displayResultCard(job) {
+      activeJob = job;
+
+      windowRank.textContent = job.rank;
+      windowTitle.textContent = job.title;
+      windowIncome.textContent = job.income;
+      capsuleOrb.className =
+        "capsule-orb w-9 h-9 rounded-full flex items-center justify-center border border-white/60 " +
+        (job.rank === "SSR" ? "orb-ssr" : job.rank === "SR" ? "orb-sr" : "orb-r");
+
+      const topBar = document.getElementById("result-top-bar");
+      const rankBadge = document.getElementById("result-rank-badge");
+      resultCard.className = "rounded-3xl bg-slate-900/95 overflow-hidden card-pop ";
+
+      if (job.rank === "SSR") {
+        resultCard.className += "result-ssr";
+        topBar.className = "h-2.5 w-full ssr-shimmer-bar";
+        rankBadge.className = "px-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-amber-400 text-slate-950";
+        rankBadge.textContent = "SSR・超激レア高待遇";
+      } else if (job.rank === "SR") {
+        resultCard.className += "result-sr";
+        topBar.className = "h-2.5 w-full bg-gradient-to-r from-fuchsia-500 to-purple-600";
+        rankBadge.className = "px-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-purple-500 text-white";
+        rankBadge.textContent = "SR・激レア穴場職";
+      } else {
+        resultCard.className += "result-r";
+        topBar.className = "h-2.5 w-full bg-gradient-to-r from-emerald-400 to-teal-500";
+        rankBadge.className = "px-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-emerald-500 text-slate-950";
+        rankBadge.textContent = "R・隠れ優良求人";
+      }
+
+      document.getElementById("result-tag-badge").textContent = job.tag;
+      document.getElementById("result-title").textContent = job.title;
+      document.getElementById("result-income").textContent = job.income;
+      document.getElementById("result-reason").textContent = job.reason;
+      document.getElementById("result-fit").textContent = job.fit;
+
+      // LINE公式アカウントリンク（直接遷移でUniversal Linkを起動）
+      document.getElementById("line-btn").setAttribute("href", LINE_OFFICIAL_URL);
+
+      // X投稿シェアリンク（結果＋本番URL）
+      const shareBody = `【${job.rank}】「${job.title}」（${job.income}）を引きました！\n#穴場職種ガチャ #転職`;
+      document.getElementById("x-share-btn").setAttribute(
+        "href",
+        "https://twitter.com/intent/tweet?text=" +
+          encodeURIComponent(shareBody) +
+          "&url=" +
+          encodeURIComponent(APP_PUBLIC_URL)
+      );
+
+      resultCard.classList.remove("hidden");
     }
 
-    // イベントリスナー登録
-    window.addEventListener('DOMContentLoaded', () => {
-      el.startGachaBtn.addEventListener('click', spinGacha);
-      el.rerollGachaBtn.addEventListener('click', spinGacha);
+    function renderHistoryList() {
+      const section = document.getElementById("history-section");
+      const list = document.getElementById("history-list");
+      document.getElementById("history-total").textContent = drawHistory.length + "件";
+      section.classList.remove("hidden");
+      list.innerHTML = "";
 
-      el.openDataModalBtn.addEventListener('click', openDataModal);
-      el.closeDataModalBtn.addEventListener('click', closeDataModal);
-      el.closeModalSecondaryBtn.addEventListener('click', closeDataModal);
-      el.copyArrayBtn.addEventListener('click', copyRawArray);
+      drawHistory.forEach((job) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className =
+          "w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 text-left transition-colors cursor-pointer";
+        const badgeStyle =
+          job.rank === "SSR"
+            ? "bg-amber-400 text-slate-950"
+            : job.rank === "SR"
+            ? "bg-purple-500 text-white"
+            : "bg-emerald-500 text-slate-950";
 
-      // モーダル背景タップで閉じる
-      el.dataModal.addEventListener('click', (e) => {
-        if (e.target === el.dataModal) {
-          closeDataModal();
-        }
+        item.innerHTML =
+          `<span class="flex items-center gap-2 min-w-0">` +
+          `<span class="px-2 py-0.5 rounded text-[10px] font-black shrink-0 ${badgeStyle}">${job.rank}</span>` +
+          `<span class="text-xs font-bold text-slate-100 truncate">${job.title}</span>` +
+          `</span>` +
+          `<span class="text-[11px] font-bold text-emerald-400 shrink-0">${job.income}</span>`;
+
+        item.addEventListener("click", () => {
+          displayResultCard(job);
+          resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        list.appendChild(item);
       });
+    }
 
-      // Escキーでモーダルを閉じる
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !el.dataModal.classList.contains('hidden')) {
-          closeDataModal();
+    // 650ms多段階ガチャ抽選フロー
+    function runGachaDraw() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      try {
+        drawBtn.disabled = true;
+        redrawBtn.disabled = true;
+        machineWindow.classList.add("drum-spinning");
+        playGachaTone("tick");
+
+        const rouletteTimer = setInterval(() => {
+          try {
+            const temp = JOBS[Math.floor(Math.random() * JOBS.length)];
+            windowRank.textContent = temp.rank;
+            windowTitle.textContent = temp.title;
+            windowIncome.textContent = temp.income;
+            playGachaTone("tick");
+          } catch (e) {}
+        }, 65);
+
+        setTimeout(() => {
+          try {
+            clearInterval(rouletteTimer);
+            machineWindow.classList.remove("drum-spinning");
+
+            const wonJob = pickRandomJob();
+            playRevealEffects(wonJob.rank);
+            playGachaTone(wonJob.rank);
+
+            totalSpins++;
+            discoveredTitles.add(wonJob.title);
+            drawHistory.unshift(wonJob);
+            if (drawHistory.length > 25) drawHistory.pop();
+
+            refreshCounters();
+            displayResultCard(wonJob);
+            renderHistoryList();
+          } finally {
+            isSpinning = false;
+            drawBtn.disabled = false;
+            redrawBtn.disabled = false;
+          }
+        }, 650);
+      } catch (e) {
+        isSpinning = false;
+        drawBtn.disabled = false;
+        redrawBtn.disabled = false;
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = text;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    // 1200x630px X添付用PNG画像生成
+    function exportResultImage() {
+      if (!activeJob) return;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200;
+        canvas.height = 630;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#090d24";
+        ctx.fillRect(0, 0, 1200, 630);
+
+        const accent =
+          activeJob.rank === "SSR" ? "#fde047" : activeJob.rank === "SR" ? "#c084fc" : "#34d399";
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(24, 24, 1152, 582);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "900 28px sans-serif";
+        ctx.fillText("穴場・高収入ニッチ職種ガチャ 排出結果", 70, 95);
+
+        ctx.fillStyle = accent;
+        ctx.fillRect(70, 130, 165, 56);
+        ctx.fillStyle = "#090d24";
+        ctx.font = "900 32px sans-serif";
+        ctx.fillText(activeJob.rank, 118, 169);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 46px sans-serif";
+        ctx.fillText(activeJob.title.slice(0, 22), 70, 275);
+        if (activeJob.title.length > 22) {
+          ctx.fillText(activeJob.title.slice(22), 70, 335);
         }
-      });
-    });
+
+        ctx.fillStyle = "#34d399";
+        ctx.font = "900 44px sans-serif";
+        ctx.fillText(activeJob.income, 70, 445);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 24px sans-serif";
+        ctx.fillText("job-gacha-nu.vercel.app  #穴場職種ガチャ #転職", 70, 555);
+
+        const dlLink = document.createElement("a");
+        dlLink.download = `job-gacha-${activeJob.rank.toLowerCase()}.png`;
+        dlLink.href = canvas.toDataURL("image/png");
+        document.body.appendChild(dlLink);
+        dlLink.click();
+        document.body.removeChild(dlLink);
+        showToast("結果画像を保存しました！");
+      } catch (e) {
+        showToast("保存できない環境ではスクリーンショットをご利用ください");
+      }
+    }
+
+    drawBtn.addEventListener("click", runGachaDraw);
+    redrawBtn.addEventListener("click", runGachaDraw);
+    document.getElementById("save-img-btn").addEventListener("click", exportResultImage);
   </script>
 </body>
 </html>
